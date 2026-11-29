@@ -878,6 +878,8 @@ package body Replicant is
                       "ssh    22/udp" & LAT.LF &
                       "http   80/tcp" & LAT.LF &
                       "http   80/udp" & LAT.LF &
+                      "ntp   123/tcp" & LAT.LF &
+                      "ntp   123/udp" & LAT.LF &
                       "https 443/tcp" & LAT.LF &
                       "https 443/udp" & LAT.LF);
       TIO.Close (svcfile);
