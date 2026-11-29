@@ -1541,20 +1541,33 @@ package body Replicant is
                                    target_name : String)
    is
       fragment : TIO.File_Type;
+      Max_Attempts : constant Positive := 3;
+      Retry_Delay  : constant Duration := 0.1;
    begin
       if AD.Exists (target_name) then
-         TIO.Open (File => fragment, Mode => TIO.In_File, Name => target_name);
-         while not TIO.End_Of_File (fragment) loop
-            declare
-               Line : String := TIO.Get_Line (fragment);
+         for Attempt in 1 .. Max_Attempts loop
             begin
-               TIO.Put_Line (makeconf_handle, Line);
+               TIO.Open (File => fragment, Mode => TIO.In_File, Name => target_name);
+               exit;
+            exception
+               when TIO.Use_Error =>
+                  if Attempt = Max_Attempts then
+                     raise;
+                  end if;
+                  delay Retry_Delay;
             end;
+         end loop;
+
+         while not TIO.End_Of_File (fragment) loop
+            TIO.Put_Line (makeconf_handle, TIO.Get_Line (fragment));
          end loop;
          TIO.Close (fragment);
       end if;
    exception
-      when others => null;
+      when others =>
+         if TIO.Is_Open (fragment) then
+            TIO.Close (fragment);
+         end if;
    end concatenate_makeconf;
 
 
