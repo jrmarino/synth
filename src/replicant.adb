@@ -982,7 +982,7 @@ package body Replicant is
    procedure create_cert_store (path_to_etc : String)
    is
       whitecerts : constant String := "/ssl/certs";
-      blackcerts : constant String := "/ssl/blacklisted";
+      blackcerts : constant String := "/ssl/untrusted";
    begin
       case platform_type is
          when freebsd =>
@@ -1064,9 +1064,13 @@ package body Replicant is
                when Ada.Directories.Directory => return True;
                when others => null;
             end case;
-         end if;
-         if abn_log_ready then
-            TIO.Put_Line (abnormal_log, "hard_copy_directory() not a directory:" & candidate);
+            if abn_log_ready then
+               TIO.Put_Line (abnormal_log, "hard_copy_directory() not a directory:" & candidate);
+            end if;
+         else
+            if abn_log_ready then
+               TIO.Put_Line (abnormal_log, "Non-existent host directory skipped:" & candidate);
+            end if;
          end if;
          return False;
       end is_directory;
