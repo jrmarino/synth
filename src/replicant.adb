@@ -1590,6 +1590,7 @@ package body Replicant is
          & "./usr/sbin" & LAT.LF
          & "./usr/share" & LAT.LF
          & "./usr/src" & LAT.LF
+         & "./var/db/pkg8" & LAT.LF
          & "./var/db/fontconfig" & LAT.LF
          & "./var/run" & LAT.LF
          & "./var/tmp" & LAT.LF
@@ -1610,7 +1611,6 @@ package body Replicant is
                  "./etc/group" & LAT.LF
                & "./etc/make.conf" & LAT.LF
                & "./etc/make.conf.bak" & LAT.LF
-               & "./etc/make.nxb.conf" & LAT.LF
                & "./etc/master.passwd" & LAT.LF
                & "./etc/passwd" & LAT.LF
                & "./etc/pwd.db" & LAT.LF
@@ -1619,6 +1619,7 @@ package body Replicant is
                & "./var/db" & LAT.LF
                & "./var/log" & LAT.LF
                & "./var/mail" & LAT.LF
+               & "./var/run" & LAT.LF
                & "./var/spool" & LAT.LF
                & "./var/tmp" & LAT.LF
                & "./usr/local/etc/gconf/gconf.xml.defaults/%gconf-tree*.xml" & LAT.LF
